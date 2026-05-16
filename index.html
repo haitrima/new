@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data-Driven Marketing Database Design</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+        }h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 30px;
+    }
+
+    h2 {
+        color: #34495e;
+        margin-top: 40px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        background-color: rgba(255,255,255,0.92);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #2c3e50;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+</style>
+
+</head>
+<body><div class="container">
+    <h1>Database Design for Data-Driven Marketing System</h1><!-- Customer Database -->
+<h2>1. Customer Database</h2>
+<table>
+    <tr>
+        <th>Field Name</th>
+        <th>Data Type</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>Customer_ID</td>
+        <td>INT</td>
+        <td>Unique customer identifier</td>
+    </tr>
+    <tr>
+        <td>Customer_Name</td>
+        <td>VARCHAR(100)</td>
+        <td>Name of the customer</td>
+    </tr>
+    <tr>
+        <td>Age</td>
+        <td>INT</td>
+        <td>Customer age</td>
+    </tr>
+    <tr>
+        <td>Gender</td>
+        <td>VARCHAR(20)</td>
+        <td>Gender of customer</td>
+    </tr>
+    <tr>
+        <td>Location</td>
+        <td>VARCHAR(100)</td>
+        <td>Customer location</td>
+    </tr>
+    <tr>
+        <td>Purchase_History</td>
+        <td>TEXT</td>
+        <td>Past purchase details</td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <th>Customer ID</th>
+        <th>Customer Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Location</th>
+        <th>Purchase History</th>
+    </tr>
+    <tr>
+        <td>CU160526</td>
+        <td>Ajay Kumar</td>
+        <td>42</td>
+        <td>Male</td>
+        <td>Kolkata</td>
+        <td>Purchased Smartphone and Wireless Earbuds</td>
+    </tr>
+    <tr>
+        <td>CU160527</td>
+        <td>Priya Sharma</td>
+        <td>31</td>
+        <td>Female</td>
+        <td>Mumbai</td>
+        <td>Purchased Laptop and Office Accessories</td>
+    </tr>
+    <tr>
+        <td>CU160528</td>
+        <td>Rahul Verma</td>
+        <td>27</td>
+        <td>Male</td>
+        <td>Delhi</td>
+        <td>Purchased Fitness Band and Smart Watch</td>
+    </tr>
+</table>
+
+<!-- Campaign Database -->
+<h2>2. Campaign Database</h2>
+<table>
+    <tr>
+        <th>Field Name</th>
+        <th>Data Type</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>Campaign_ID</td>
+        <td>INT</td>
+        <td>Unique campaign identifier</td>
+    </tr>
+    <tr>
+        <td>Campaign_Name</td>
+        <td>VARCHAR(100)</td>
+        <td>Name of marketing campaign</td>
+    </tr>
+    <tr>
+        <td>Marketing_Channel</td>
+        <td>VARCHAR(50)</td>
+        <td>Channel used for marketing</td>
+    </tr>
+    <tr>
+        <td>Campaign_Budget</td>
+        <td>DECIMAL(10,2)</td>
+        <td>Allocated budget</td>
+    </tr>
+    <tr>
+        <td>Campaign_Duration</td>
+        <td>VARCHAR(50)</td>
+        <td>Campaign running period</td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <th>Campaign ID</th>
+        <th>Campaign Name</th>
+        <th>Marketing Channel</th>
+        <th>Budget</th>
+        <th>Duration</th>
+    </tr>
+    <tr>
+        <td>CP25001</td>
+        <td>Summer Electronics Sale</td>
+        <td>Email Marketing</td>
+        <td>₹1,50,000</td>
+        <td>30 Days</td>
+    </tr>
+    <tr>
+        <td>CP25002</td>
+        <td>Festive Fashion Campaign</td>
+        <td>Instagram Ads</td>
+        <td>₹2,20,000</td>
+        <td>45 Days</td>
+    </tr>
+    <tr>
+        <td>CP25003</td>
+        <td>New Customer Acquisition</td>
+        <td>Google Ads</td>
+        <td>₹1,80,000</td>
+        <td>60 Days</td>
+    </tr>
+</table>
+
+<!-- Sales Database -->
+<h2>3. Sales Database</h2>
+<table>
+    <tr>
+        <th>Field Name</th>
+        <th>Data Type</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>Transaction_ID</td>
+        <td>INT</td>
+        <td>Unique transaction identifier</td>
+    </tr>
+    <tr>
+        <td>Product_Name</td>
+        <td>VARCHAR(100)</td>
+        <td>Name of purchased product</td>
+    </tr>
+    <tr>
+        <td>Quantity</td>
+        <td>INT</td>
+        <td>Quantity purchased</td>
+    </tr>
+    <tr>
+        <td>Sales_Amount</td>
+        <td>DECIMAL(10,2)</td>
+        <td>Total sales value</td>
+    </tr>
+    <tr>
+        <td>Purchase_Date</td>
+        <td>DATE</td>
+        <td>Date of transaction</td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <th>Transaction ID</th>
+        <th>Product Name</th>
+        <th>Quantity</th>
+        <th>Sales Amount</th>
+        <th>Purchase Date</th>
+    </tr>
+    <tr>
+        <td>TRX78001</td>
+        <td>Samsung Galaxy S24</td>
+        <td>1</td>
+        <td>₹74,999</td>
+        <td>12-05-2026</td>
+    </tr>
+    <tr>
+        <td>TRX78002</td>
+        <td>Dell Inspiron Laptop</td>
+        <td>1</td>
+        <td>₹58,000</td>
+        <td>14-05-2026</td>
+    </tr>
+    <tr>
+        <td>TRX78003</td>
+        <td>Boat Wireless Headphones</td>
+        <td>2</td>
+        <td>₹4,500</td>
+        <td>15-05-2026</td>
+    </tr>
+</table>
+
+<!-- Analytics Database -->
+<h2>4. Analytics Database</h2>
+<table>
+    <tr>
+        <th>Field Name</th>
+        <th>Data Type</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>Analytics_ID</td>
+        <td>INT</td>
+        <td>Unique analytics record ID</td>
+    </tr>
+    <tr>
+        <td>Customer_Segment</td>
+        <td>VARCHAR(100)</td>
+        <td>Segment classification</td>
+    </tr>
+    <tr>
+        <td>Performance_Metric</td>
+        <td>VARCHAR(100)</td>
+        <td>Marketing performance indicator</td>
+    </tr>
+    <tr>
+        <td>Trend_Analysis</td>
+        <td>TEXT</td>
+        <td>Analysis of customer trends</td>
+    </tr>
+    <tr>
+        <td>Prediction_Result</td>
+        <td>TEXT</td>
+        <td>Predictive analytics output</td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <th>Analytics ID</th>
+        <th>Customer Segment</th>
+        <th>Performance Metric</th>
+        <th>Trend Analysis</th>
+        <th>Prediction Result</th>
+    </tr>
+    <tr>
+        <td>AN55001</td>
+        <td>Premium Customers</td>
+        <td>Conversion Rate - 18%</td>
+        <td>High engagement in electronics category</td>
+        <td>Expected increase in repeat purchases</td>
+    </tr>
+    <tr>
+        <td>AN55002</td>
+        <td>Young Professionals</td>
+        <td>Click Through Rate - 22%</td>
+        <td>Strong response to social media ads</td>
+        <td>High potential for fashion campaigns</td>
+    </tr>
+    <tr>
+        <td>AN55003</td>
+        <td>Returning Customers</td>
+        <td>Retention Rate - 76%</td>
+        <td>Frequent purchases during festive offers</td>
+        <td>Likely to respond to loyalty programs</td>
+    </tr>
+</table>
+
+</div><!-- Login Page Section -->
+<div class="container">
+    <h2>5. User Login Page</h2>
+
+    <div class="login-box" style="width: 350px; margin: 30px auto; background: rgba(255,255,255,0.90); padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+        <form>
+            <label><strong>Username</strong></label><br><br>
+            <input type="text" placeholder="Enter Username" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;">
+
+            <label><strong>Password</strong></label><br><br>
+            <input type="password" placeholder="Enter Password" style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 5px;">
+
+            <button type="submit" style="width: 100%; padding: 10px; background-color: #2c3e50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Login
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
